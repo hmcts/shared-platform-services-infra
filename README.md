@@ -155,6 +155,7 @@ flowchart LR
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_additional_routes_apim"></a> [additional\_routes\_apim](#input\_additional\_routes\_apim) | A list of additional routes configurations | <pre>list(object({<br/>    name                   = string<br/>    address_prefix         = string<br/>    next_hop_type          = string<br/>    next_hop_in_ip_address = string<br/>  }))</pre> | `[]` | no |
+| <a name="input_apim_additional_ca_certificates"></a> [apim\_additional\_ca\_certificates](#input\_apim\_additional\_ca\_certificates) | Extra CA certificates for APIM to trust, on top of the CPP root and intermediate. Key: a name; certificate\_file: a DER (.cer) file in components/apim/certificates. CA certificates are public, so they live in the repo. | <pre>map(object({<br/>    certificate_file = string<br/>    store_name       = optional(string, "CertificateAuthority")<br/>  }))</pre> | `{}` | no |
 | <a name="input_apim_appgw_backend_pool_fqdns"></a> [apim\_appgw\_backend\_pool\_fqdns](#input\_apim\_appgw\_backend\_pool\_fqdns) | n/a | `list` | `[]` | no |
 | <a name="input_apim_appgw_backend_pool_ips"></a> [apim\_appgw\_backend\_pool\_ips](#input\_apim\_appgw\_backend\_pool\_ips) | n/a | `list` | `[]` | no |
 | <a name="input_apim_appgw_exclusions"></a> [apim\_appgw\_exclusions](#input\_apim\_appgw\_exclusions) | n/a | `list` | `[]` | no |
@@ -257,6 +258,7 @@ flowchart LR
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_additional_routes_apim"></a> [additional\_routes\_apim](#input\_additional\_routes\_apim) | A list of additional routes configurations | <pre>list(object({<br/>    name                   = string<br/>    address_prefix         = string<br/>    next_hop_type          = string<br/>    next_hop_in_ip_address = string<br/>  }))</pre> | `[]` | no |
+| <a name="input_apim_additional_ca_certificates"></a> [apim\_additional\_ca\_certificates](#input\_apim\_additional\_ca\_certificates) | Extra CA certificates for APIM to trust, on top of the CPP root and intermediate. Key: a name; certificate\_file: a DER (.cer) file in components/apim/certificates. CA certificates are public, so they live in the repo. | <pre>map(object({<br/>    certificate_file = string<br/>    store_name       = optional(string, "CertificateAuthority")<br/>  }))</pre> | `{}` | no |
 | <a name="input_apim_appgw_backend_pool_fqdns"></a> [apim\_appgw\_backend\_pool\_fqdns](#input\_apim\_appgw\_backend\_pool\_fqdns) | n/a | `list` | `[]` | no |
 | <a name="input_apim_appgw_backend_pool_ips"></a> [apim\_appgw\_backend\_pool\_ips](#input\_apim\_appgw\_backend\_pool\_ips) | n/a | `list` | `[]` | no |
 | <a name="input_apim_appgw_exclusions"></a> [apim\_appgw\_exclusions](#input\_apim\_appgw\_exclusions) | n/a | `list` | `[]` | no |
@@ -344,6 +346,7 @@ flowchart LR
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_additional_routes_apim"></a> [additional\_routes\_apim](#input\_additional\_routes\_apim) | A list of additional routes configurations | <pre>list(object({<br/>    name                   = string<br/>    address_prefix         = string<br/>    next_hop_type          = string<br/>    next_hop_in_ip_address = string<br/>  }))</pre> | `[]` | no |
+| <a name="input_apim_additional_ca_certificates"></a> [apim\_additional\_ca\_certificates](#input\_apim\_additional\_ca\_certificates) | Extra CA certificates for APIM to trust, on top of the CPP root and intermediate. Key: a name; certificate\_file: a DER (.cer) file in components/apim/certificates. CA certificates are public, so they live in the repo. | <pre>map(object({<br/>    certificate_file = string<br/>    store_name       = optional(string, "CertificateAuthority")<br/>  }))</pre> | `{}` | no |
 | <a name="input_apim_appgw_backend_pool_fqdns"></a> [apim\_appgw\_backend\_pool\_fqdns](#input\_apim\_appgw\_backend\_pool\_fqdns) | n/a | `list` | `[]` | no |
 | <a name="input_apim_appgw_backend_pool_ips"></a> [apim\_appgw\_backend\_pool\_ips](#input\_apim\_appgw\_backend\_pool\_ips) | n/a | `list` | `[]` | no |
 | <a name="input_apim_appgw_exclusions"></a> [apim\_appgw\_exclusions](#input\_apim\_appgw\_exclusions) | n/a | `list` | `[]` | no |
