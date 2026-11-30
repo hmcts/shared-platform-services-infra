@@ -251,6 +251,15 @@ variable "apim_token_exchange_identity_enabled" {
   default     = false
 }
 
+variable "apim_additional_ca_certificates" {
+  description = "Extra CA certificates for APIM to trust, on top of the CPP root and intermediate. Key: a name; certificate_file: a DER (.cer) file in components/apim/certificates. CA certificates are public, so they live in the repo."
+  type = map(object({
+    certificate_file = string
+    store_name       = optional(string, "CertificateAuthority")
+  }))
+  default = {}
+}
+
 variable "token_exchange" {
   description = <<-EOT
     Creates the token-exchange policy fragment, which API policies include to swap a consumer's external

@@ -11,6 +11,14 @@ apim_token_exchange_identity_enabled = true
 # Each API repo passes the tenant, audience and its own consumer map.
 token_exchange = {}
 
+# Preview calls CP SIT (ccp-marketplace.sit), whose certificates chain through the SIT intermediate CA.
+# Was added to sps-api-mgmt-preview by hand; kept here so a Terraform apply does not remove it.
+apim_additional_ca_certificates = {
+  "cpp-sit-intermediate" = {
+    certificate_file = "cpp-sit-intermediate-ca.cer"
+  }
+}
+
 ssl_policy = {
   policy_type          = "Predefined"
   policy_name          = "AppGwSslPolicy20220101S"

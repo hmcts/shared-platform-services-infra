@@ -48,16 +48,24 @@ module "api-mgmt" {
   acme_rg_name             = contains(["dev", "test"], var.env) ? "sps-platform-${var.env}-rg" : null
   key_vault_environment    = var.env == "dev" ? "preview" : var.env == "test" ? "perftest" : var.env == "stg" ? "aat" : null
 
-  certificates = {
-    "cpp-root" = {
-      base64     = data.azurerm_key_vault_secret.base64_cpp_root_ca.value
-      store_name = "Root"
+  certificates = merge(
+    {
+      "cpp-root" = {
+        base64     = data.azurerm_key_vault_secret.base64_cpp_root_ca.value
+        store_name = "Root"
+      }
+      "cpp-intermediate" = {
+        base64     = data.azurerm_key_vault_secret.base64_cpp_intermediate_ca.value
+        store_name = "CertificateAuthority"
+      }
+    },
+    {
+      for name, cert in var.apim_additional_ca_certificates : name => {
+        base64     = filebase64("${path.module}/certificates/${cert.certificate_file}")
+        store_name = cert.store_name
+      }
     }
-    "cpp-intermediate" = {
-      base64     = data.azurerm_key_vault_secret.base64_cpp_intermediate_ca.value
-      store_name = "CertificateAuthority"
-    }
-  }
+  )
 
   # Token exchange identity, attached alongside the system-assigned identity (see identity.tf).
   additional_user_assigned_managed_identity_ids = azurerm_user_assigned_identity.token_exchange[*].id
