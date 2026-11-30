@@ -4,6 +4,13 @@ env          = "dev"
 subscription = "preview"
 autoShutdown = true
 
+# User-assigned identity on sps-api-mgmt-preview for token exchange (API Marketplace token translation: preview -> CP SIT).
+apim_token_exchange_identity_enabled = true
+
+# Shared token exchange fragment (token-exchange), included by API policies on sps-api-mgmt-preview.
+# Each API repo passes the tenant, audience and its own consumer map.
+token_exchange = {}
+
 ssl_policy = {
   policy_type          = "Predefined"
   policy_name          = "AppGwSslPolicy20220101S"
