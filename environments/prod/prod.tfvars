@@ -60,3 +60,14 @@ identity_provider = {
 }
 
 global_policy_enabled = true
+
+cpp_private_link_endpoints = {
+  "prd-dmzwaf" = {
+    pls_alias       = "pls-prd-dmzwaf-01.2604171b-0de0-4bf8-89a9-191854c61200.uksouth.azure.privatelinkservice"
+    request_message = "SPS Prod CPP Access to PRD WAF"
+  }
+}
+
+debug_vm = {
+  enabled = true
+}
