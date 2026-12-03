@@ -58,7 +58,7 @@ global_policy_enabled = true
 cpp_private_link_endpoints = {
   "prp-dmzwaf" = {
     pls_alias       = "pls-prp-dmzwaf-01.4aed83b1-6cc1-4521-8c38-53796cba0e00.uksouth.azure.privatelinkservice"
-    request_message = "SPS Preview (Dev) CPP Access to PRP WAF"
+    request_message = "SPS Staging CPP Access to PRP WAF"
   }
 }
 
