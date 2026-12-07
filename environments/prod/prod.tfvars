@@ -3,6 +3,13 @@ project      = "spshmcts"
 env          = "prod"
 subscription = "prod"
 
+# User-assigned identity on sps-api-mgmt-prod for token exchange (API Marketplace: prod -> CP live).
+apim_token_exchange_identity_enabled = true
+
+# Shared token exchange fragment (token-exchange), included by API policies on sps-api-mgmt-prod.
+# Each API repo passes the tenant, audience and its own consumer map.
+token_exchange = {}
+
 apim_subscription_managers = {
   service-api-marketplace = "e8dc3dce-ab20-4e52-b821-caf3e482a740"
 }
