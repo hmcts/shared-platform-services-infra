@@ -34,25 +34,25 @@ parameters:
     type: object
     default:
       - name: sbox
-        service_connection: "DTS-SPS-SBOX"
+        service_connection: "DTS-SPS-SBOX-WIF"
         depends_on: Precheck
       - name: dev
-        service_connection: "DTS-SPS-PREVIEW"
+        service_connection: "DTS-SPS-PREVIEW-WIF"
         depends_on: Precheck
       - name: test
-        service_connection: "DTS-SPS-PERFTEST"
+        service_connection: "DTS-SPS-PERFTEST-WIF"
         depends_on: Precheck
       - name: ithc
-        service_connection: "DTS-SPS-ITHC"
+        service_connection: "DTS-SPS-ITHC-WIF"
         depends_on: Precheck
       - name: demo
-        service_connection: "DTS-SPS-DEMO"
+        service_connection: "DTS-SPS-DEMO-WIF"
         depends_on: Precheck
       - name: stg
-        service_connection: "DTS-SPS-STG"
+        service_connection: "DTS-SPS-STG-WIF"
         depends_on: Precheck
       - name: prod
-        service_connection: "DTS-SPS-PROD"
+        service_connection: "DTS-SPS-PROD-WIF"
         depends_on: Precheck
 
   - name: environment_components
