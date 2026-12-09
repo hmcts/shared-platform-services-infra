@@ -35,22 +35,22 @@ cross_tenant_peering = {
   cnp_subscription_id = "bd2864ed-4f3e-45ed-9c6a-8d179674bab1" # DTS-SPS-SBOX
   cpp_subscription_id = "e6b5053b-4c38-4475-a835-a025aeb3d8c7" # CPP Strategic Platform - non-live
 
-  # VNet peerings to create between the CNP/SPS sbox VNet and CPP non-live VNets.
-  # Add additional entries here if more CPP VNets need to be peered.
-  peerings = {
-    "vn-ste-svc-01" = {
-      source_name = "sps-platform-networking-vnet-sbox-to-cpp-nonlive-vn-ste-svc-01"
-      target_name = "cpp-nonlive-vn-ste-svc-01-to-sps-platform-networking-vnet-sbox"
-      vnet_name   = "VN-STE-SVC-01"
-      rg_name     = "RG-STE-SVC-01"
-    }
-    "vn-dev-svc-01" = {
-      source_name = "sps-platform-networking-vnet-sbox-to-cpp-nonlive-vn-dev-svc-01"
-      target_name = "cpp-nonlive-vn-dev-svc-01-to-sps-platform-networking-vnet-sbox"
-      vnet_name   = "VN-DEV-SVC-01"
-      rg_name     = "RG-DEV-SVC-01"
-    }
-  }
+#   # VNet peerings to create between the CNP/SPS sbox VNet and CPP non-live VNets.
+#   # Add additional entries here if more CPP VNets need to be peered.
+#   peerings = {
+#     "vn-ste-svc-01" = {
+#       source_name = "sps-platform-networking-vnet-sbox-to-cpp-nonlive-vn-ste-svc-01"
+#       target_name = "cpp-nonlive-vn-ste-svc-01-to-sps-platform-networking-vnet-sbox"
+#       vnet_name   = "VN-STE-SVC-01"
+#       rg_name     = "RG-STE-SVC-01"
+#     }
+#     "vn-dev-svc-01" = {
+#       source_name = "sps-platform-networking-vnet-sbox-to-cpp-nonlive-vn-dev-svc-01"
+#       target_name = "cpp-nonlive-vn-dev-svc-01-to-sps-platform-networking-vnet-sbox"
+#       vnet_name   = "VN-DEV-SVC-01"
+#       rg_name     = "RG-DEV-SVC-01"
+#     }
+#   }
 }
 
 # Private Endpoints to CPP Private Link Services (replaces VNet peering to the CPP WAF load balancer).
