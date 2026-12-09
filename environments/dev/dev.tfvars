@@ -68,18 +68,11 @@ debug_vm = {
   enabled = true
 }
 
+# Cross-tenant peering is being removed. Peerings are empty so the existing ones are destroyed;
+# the subscription IDs stay so the providers can still reach them. Remove this block with the component code.
 cross_tenant_peering = {
   cnp_subscription_id = "7cfd7e05-06a1-4d9b-a426-db304bc99aab" # DTS-SPS-PREVIEW
   cpp_subscription_id = "e6b5053b-4c38-4475-a835-a025aeb3d8c7" # CPP Strategic Platform - non-live
-
-  peerings = {
-    "vn-sit-svc-01" = {
-      source_name = "sps-platform-networking-vnet-preview-to-cpp-nonlive-vn-sit-svc-01"
-      target_name = "cpp-nonlive-vn-sit-svc-01-to-sps-platform-networking-vnet-preview"
-      vnet_name   = "VN-SIT-SVC-01"
-      rg_name     = "RG-SIT-SVC-01"
-    }
-  }
 }
 
 # Private Endpoints to CPP Private Link Services (replaces VNet peering to the CPP WAF load balancer).
