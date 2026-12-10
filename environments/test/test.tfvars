@@ -25,8 +25,8 @@ networking = {
 }
 
 gateway_hostname = {
-  key_vault_id       = "/subscriptions/4e0267c8-d18a-460b-8707-496f0b36954d/resourceGroups/sps-platform-test-rg/providers/Microsoft.KeyVault/vaults/acmedtsspsperftest"
-  cert_name          = "perftest-api-hmcts-net"
+  key_vault_id = "/subscriptions/4e0267c8-d18a-460b-8707-496f0b36954d/resourceGroups/sps-platform-test-rg/providers/Microsoft.KeyVault/vaults/acmedtsspsperftest"
+  cert_name    = "perftest-api-hmcts-net"
 }
 
 developer_portal = {
@@ -44,10 +44,12 @@ management = {
 deploy_extid_rg = false
 
 apim_diagnostic_settings = {
-  frontend_request_body_bytes  = 8192
-  frontend_response_body_bytes = 8192
-  backend_request_body_bytes   = 8192
-  backend_response_body_bytes  = 8192
+  frontend_request_body_bytes      = 8192
+  frontend_response_body_bytes     = 8192
+  backend_request_body_bytes       = 8192
+  backend_response_body_bytes      = 8192
+  frontend_request_headers_to_log  = ["X-Correlation-Id"]
+  frontend_response_headers_to_log = ["X-Correlation-Id"]
 }
 
 cpp_private_link_endpoints = {

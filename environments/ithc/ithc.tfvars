@@ -25,8 +25,8 @@ networking = {
 }
 
 gateway_hostname = {
-  key_vault_id       = "/subscriptions/3939bf63-a2a9-404f-a023-0d21f1f14548/resourceGroups/sps-platform-ithc-rg/providers/Microsoft.KeyVault/vaults/acmedtsspsithc"
-  cert_name          = "ithc-api-hmcts-net"
+  key_vault_id = "/subscriptions/3939bf63-a2a9-404f-a023-0d21f1f14548/resourceGroups/sps-platform-ithc-rg/providers/Microsoft.KeyVault/vaults/acmedtsspsithc"
+  cert_name    = "ithc-api-hmcts-net"
 }
 
 developer_portal = {
@@ -44,8 +44,10 @@ management = {
 deploy_extid_rg = false
 
 apim_diagnostic_settings = {
-  frontend_request_body_bytes  = 8192
-  frontend_response_body_bytes = 8192
-  backend_request_body_bytes   = 8192
-  backend_response_body_bytes  = 8192
+  frontend_request_body_bytes      = 8192
+  frontend_response_body_bytes     = 8192
+  backend_request_body_bytes       = 8192
+  backend_response_body_bytes      = 8192
+  frontend_request_headers_to_log  = ["X-Correlation-Id"]
+  frontend_response_headers_to_log = ["X-Correlation-Id"]
 }

@@ -30,8 +30,8 @@ networking = {
 }
 
 gateway_hostname = {
-  key_vault_id       = "/subscriptions/890625e2-7a8b-445c-81b4-8044a062cef3/resourceGroups/sps-platform-prod-rg/providers/Microsoft.KeyVault/vaults/acmedtsspsprod"
-  cert_name          = "api-hmcts-net"
+  key_vault_id = "/subscriptions/890625e2-7a8b-445c-81b4-8044a062cef3/resourceGroups/sps-platform-prod-rg/providers/Microsoft.KeyVault/vaults/acmedtsspsprod"
+  cert_name    = "api-hmcts-net"
 }
 developer_portal = {
   custom_domain_name = "amp-portal.api.hmcts.net"
@@ -48,10 +48,12 @@ management = {
 deploy_extid_rg = true
 
 apim_diagnostic_settings = {
-  frontend_request_body_bytes  = 8192
-  frontend_response_body_bytes = 8192
-  backend_request_body_bytes   = 8192
-  backend_response_body_bytes  = 8192
+  frontend_request_body_bytes      = 8192
+  frontend_response_body_bytes     = 8192
+  backend_request_body_bytes       = 8192
+  backend_response_body_bytes      = 8192
+  frontend_request_headers_to_log  = ["X-Correlation-Id"]
+  frontend_response_headers_to_log = ["X-Correlation-Id"]
 }
 
 identity_provider = {
