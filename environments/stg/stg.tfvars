@@ -30,8 +30,8 @@ networking = {
 }
 
 gateway_hostname = {
-  key_vault_id = "/subscriptions/70bea6e3-384f-4cf4-b551-743a78d716cd/resourceGroups/sps-platform-stg-rg/providers/Microsoft.KeyVault/vaults/acmedtsspsstg"
-  cert_name    = "aat-api-hmcts-net"
+  key_vault_id       = "/subscriptions/70bea6e3-384f-4cf4-b551-743a78d716cd/resourceGroups/sps-platform-stg-rg/providers/Microsoft.KeyVault/vaults/acmedtsspsstg"
+  cert_name          = "aat-api-hmcts-net"
 }
 
 developer_portal = {
@@ -49,12 +49,10 @@ management = {
 deploy_extid_rg = true
 
 apim_diagnostic_settings = {
-  frontend_request_body_bytes      = 8192
-  frontend_response_body_bytes     = 8192
-  backend_request_body_bytes       = 8192
-  backend_response_body_bytes      = 8192
-  frontend_request_headers_to_log  = ["X-Correlation-Id"]
-  frontend_response_headers_to_log = ["X-Correlation-Id"]
+  frontend_request_body_bytes  = 8192
+  frontend_response_body_bytes = 8192
+  backend_request_body_bytes   = 8192
+  backend_response_body_bytes  = 8192
 }
 
 identity_provider = {
