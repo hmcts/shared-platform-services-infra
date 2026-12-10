@@ -4,6 +4,9 @@ env          = "test"
 subscription = "perftest"
 autoShutdown = true
 
+# The developer portal shows perftest.api.hmcts.net as each API's request URL.
+gateway_fqdn_first = true
+
 ssl_policy = {
   policy_type          = "Predefined"
   policy_name          = "AppGwSslPolicy20220101S"
