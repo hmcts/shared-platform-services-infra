@@ -4,6 +4,9 @@ env          = "sbox"
 subscription = "sbox"
 autoShutdown = true
 
+# The developer portal shows sandbox.api.hmcts.net as each API's request URL.
+gateway_fqdn_first = true
+
 # Managed identities allowed to manage APIM subscription keys on sps-api-mgmt-sbox.
 apim_subscription_managers = {
   # amp-sandbox-mi (DCD-CFT-Sandbox / managed-identities-sandbox-rg), used by service-api-marketplace
