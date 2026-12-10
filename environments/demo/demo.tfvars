@@ -4,9 +4,6 @@ env          = "demo"
 subscription = "demo"
 autoShutdown = true
 
-# The developer portal shows demo.api.hmcts.net as each API's request URL.
-gateway_fqdn_first = true
-
 # Managed identities allowed to manage APIM subscription keys on sps-api-mgmt-demo.
 apim_subscription_managers = {
   # amp-demo-mi (managed-identities-demo-rg), used by service-api-marketplace
