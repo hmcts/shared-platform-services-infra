@@ -279,3 +279,9 @@ variable "global_policy_enabled" {
   type        = bool
   default     = false
 }
+
+variable "gateway_fqdn_first" {
+  description = "List <env>.api.hmcts.net first among the gateway hostnames, so the developer portal shows it as each API's request URL. Every hostname stays configured."
+  type        = bool
+  default     = false
+}
