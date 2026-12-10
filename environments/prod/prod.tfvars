@@ -3,6 +3,9 @@ project      = "spshmcts"
 env          = "prod"
 subscription = "prod"
 
+# The developer portal shows api.hmcts.net as each API's request URL.
+gateway_fqdn_first = true
+
 apim_subscription_managers = {
   service-api-marketplace = "e8dc3dce-ab20-4e52-b821-caf3e482a740"
 }
