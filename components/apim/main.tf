@@ -54,6 +54,10 @@ module "api-mgmt" {
         base64     = data.azurerm_key_vault_secret.base64_cpp_root_ca.value
         store_name = "Root"
       }
+    },
+    # sbox's base64-cpp-intermediate-ca Key Vault secret holds the Dev intermediate CA, not a
+    # valid sbox CA, so skip adding it here until the secret has correct sbox content.
+    var.env == "sbox" ? {} : {
       "cpp-intermediate" = {
         base64     = data.azurerm_key_vault_secret.base64_cpp_intermediate_ca.value
         store_name = "CertificateAuthority"
