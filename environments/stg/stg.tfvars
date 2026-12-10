@@ -8,6 +8,13 @@ apim_subscription_managers = {
   service-api-marketplace = "6e337a81-8e59-4ae4-8feb-9108f9a49a27"
 }
 
+# User-assigned identity on sps-api-mgmt-aat for token exchange (API Marketplace: aat -> CP prp, CP live directory).
+apim_token_exchange_identity_enabled = true
+
+# Shared token exchange fragment (token-exchange), included by API policies on sps-api-mgmt-aat.
+# Each API repo passes the tenant, audience and its own consumer map.
+token_exchange = {}
+
 hub_app_gw_private_ip_address = ["10.180.21.10"]
 apim_appgw_backend_pool_ips   = ["10.180.20.4"]
 apim_appgw_backend_pool_fqdns = []
