@@ -2,6 +2,9 @@ project      = "spshmcts"
 env          = "stg"
 subscription = "aat"
 
+# The developer portal shows aat.api.hmcts.net as each API's request URL.
+gateway_fqdn_first = true
+
 # Managed identities allowed to manage APIM subscription keys on sps-api-mgmt-aat.
 apim_subscription_managers = {
   # amp-aat-mi (managed-identities-aat-rg), used by service-api-marketplace
