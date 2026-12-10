@@ -230,10 +230,6 @@ variable "apim_diagnostic_settings" {
     frontend_response_headers_to_log = optional(list(string), [])
     backend_request_headers_to_log   = optional(list(string), [])
     backend_response_headers_to_log  = optional(list(string), [])
-    frontend_request_headers_to_log  = optional(list(string), [])
-    frontend_response_headers_to_log = optional(list(string), [])
-    backend_request_headers_to_log   = optional(list(string), [])
-    backend_response_headers_to_log  = optional(list(string), [])
   })
   default = {}
 }
