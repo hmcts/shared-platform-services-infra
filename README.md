@@ -180,6 +180,7 @@ flowchart LR
 | <a name="input_env"></a> [env](#input\_env) | n/a | `string` | n/a | yes |
 | <a name="input_expiresAfter"></a> [expiresAfter](#input\_expiresAfter) | Date when Sandbox resources can be deleted. Format: YYYY-MM-DD | `string` | `"3000-01-01"` | no |
 | <a name="input_frontends"></a> [frontends](#input\_frontends) | n/a | `map` | `{}` | no |
+| <a name="input_gateway_fqdn_first"></a> [gateway\_fqdn\_first](#input\_gateway\_fqdn\_first) | List <env>.api.hmcts.net first among the gateway hostnames, so the developer portal shows it as each API's request URL. Every hostname stays configured. | `bool` | `false` | no |
 | <a name="input_gateway_hostname"></a> [gateway\_hostname](#input\_gateway\_hostname) | Configuration for the APIM gateway custom domain and certificate | <pre>object({<br/>    key_vault_id = optional(string)<br/>    cert_name    = optional(string)<br/>  })</pre> | `{}` | no |
 | <a name="input_global_policy_enabled"></a> [global\_policy\_enabled](#input\_global\_policy\_enabled) | Whether terraform owns the APIM global policy. Off by default: enabling it replaces whatever global policy is live in that environment, for every API on the instance. | `bool` | `false` | no |
 | <a name="input_hub_app_gw_private_ip_address"></a> [hub\_app\_gw\_private\_ip\_address](#input\_hub\_app\_gw\_private\_ip\_address) | n/a | `list` | `[]` | no |
@@ -283,6 +284,7 @@ flowchart LR
 | <a name="input_env"></a> [env](#input\_env) | n/a | `string` | n/a | yes |
 | <a name="input_expiresAfter"></a> [expiresAfter](#input\_expiresAfter) | Date when Sandbox resources can be deleted. Format: YYYY-MM-DD | `string` | `"3000-01-01"` | no |
 | <a name="input_frontends"></a> [frontends](#input\_frontends) | n/a | `map` | `{}` | no |
+| <a name="input_gateway_fqdn_first"></a> [gateway\_fqdn\_first](#input\_gateway\_fqdn\_first) | List <env>.api.hmcts.net first among the gateway hostnames, so the developer portal shows it as each API's request URL. Every hostname stays configured. | `bool` | `false` | no |
 | <a name="input_gateway_hostname"></a> [gateway\_hostname](#input\_gateway\_hostname) | Configuration for the APIM gateway custom domain and certificate | <pre>object({<br/>    key_vault_id = optional(string)<br/>    cert_name    = optional(string)<br/>  })</pre> | `{}` | no |
 | <a name="input_global_policy_enabled"></a> [global\_policy\_enabled](#input\_global\_policy\_enabled) | Whether terraform owns the APIM global policy. Off by default: enabling it replaces whatever global policy is live in that environment, for every API on the instance. | `bool` | `false` | no |
 | <a name="input_hub_app_gw_private_ip_address"></a> [hub\_app\_gw\_private\_ip\_address](#input\_hub\_app\_gw\_private\_ip\_address) | n/a | `list` | `[]` | no |
@@ -371,6 +373,7 @@ flowchart LR
 | <a name="input_env"></a> [env](#input\_env) | n/a | `string` | n/a | yes |
 | <a name="input_expiresAfter"></a> [expiresAfter](#input\_expiresAfter) | Date when Sandbox resources can be deleted. Format: YYYY-MM-DD | `string` | `"3000-01-01"` | no |
 | <a name="input_frontends"></a> [frontends](#input\_frontends) | n/a | `map` | `{}` | no |
+| <a name="input_gateway_fqdn_first"></a> [gateway\_fqdn\_first](#input\_gateway\_fqdn\_first) | List <env>.api.hmcts.net first among the gateway hostnames, so the developer portal shows it as each API's request URL. Every hostname stays configured. | `bool` | `false` | no |
 | <a name="input_gateway_hostname"></a> [gateway\_hostname](#input\_gateway\_hostname) | Configuration for the APIM gateway custom domain and certificate | <pre>object({<br/>    key_vault_id = optional(string)<br/>    cert_name    = optional(string)<br/>  })</pre> | `{}` | no |
 | <a name="input_global_policy_enabled"></a> [global\_policy\_enabled](#input\_global\_policy\_enabled) | Whether terraform owns the APIM global policy. Off by default: enabling it replaces whatever global policy is live in that environment, for every API on the instance. | `bool` | `false` | no |
 | <a name="input_hub_app_gw_private_ip_address"></a> [hub\_app\_gw\_private\_ip\_address](#input\_hub\_app\_gw\_private\_ip\_address) | n/a | `list` | `[]` | no |

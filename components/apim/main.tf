@@ -23,12 +23,7 @@ module "api-mgmt" {
   disable_trusted_service_connectivity = var.disable_trusted_service_connectivity
   custom_nsg_rules                     = var.apim_custom_nsg_rules
   cert_domain                          = "api"
-  custom_gateway_hostnames = [
-    { host_name = join(".", compact(["sps-api-mgmt", lookup(local.fqdn_map, var.subscription, var.subscription), "api.hmcts.net"])) },
-    { host_name = join(".", compact(["sps-api-mgmt-appgw", lookup(local.fqdn_map, var.subscription, var.subscription), "api.hmcts.net"])), default_ssl_binding = false },
-    { host_name = join(".", compact(["sps-mtls-api-mgmt-appgw", lookup(local.fqdn_map, var.subscription, var.subscription), "api.hmcts.net"])), default_ssl_binding = false },
-    { host_name = join(".", compact([lookup(local.fqdn_map, var.subscription, var.subscription), "api.hmcts.net"])), cert_keyvault_id = length(data.azurerm_key_vault_certificate.certificate) > 0 ? replace(data.azurerm_key_vault_certificate.certificate[0].secret_id, "/${data.azurerm_key_vault_certificate.certificate[0].version}", "") : null, default_ssl_binding = false },
-  ]
+  custom_gateway_hostnames             = local.custom_gateway_hostnames
   developer_portal = {
     sign_in_enabled = false
     sign_up         = null
