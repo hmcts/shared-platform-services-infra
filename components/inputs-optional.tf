@@ -163,8 +163,8 @@ variable "apim_custom_nsg_rules" {
 variable "gateway_hostname" {
   description = "Configuration for the APIM gateway custom domain and certificate"
   type = object({
-    key_vault_id       = optional(string)
-    cert_name          = optional(string)
+    key_vault_id = optional(string)
+    cert_name    = optional(string)
   })
   default = {}
 }
@@ -218,14 +218,18 @@ variable "debug_vm" {
 variable "apim_diagnostic_settings" {
   description = "Configuration for the APIM Application Insights diagnostic settings"
   type = object({
-    sampling_percentage          = optional(number, 100)
-    always_log_errors            = optional(bool, true)
-    http_correlation_protocol    = optional(string, "W3C")
-    verbosity                    = optional(string, "information")
-    frontend_request_body_bytes  = optional(number, 0)
-    frontend_response_body_bytes = optional(number, 0)
-    backend_request_body_bytes   = optional(number, 0)
-    backend_response_body_bytes  = optional(number, 0)
+    sampling_percentage              = optional(number, 100)
+    always_log_errors                = optional(bool, true)
+    http_correlation_protocol        = optional(string, "W3C")
+    verbosity                        = optional(string, "information")
+    frontend_request_body_bytes      = optional(number, 0)
+    frontend_response_body_bytes     = optional(number, 0)
+    backend_request_body_bytes       = optional(number, 0)
+    backend_response_body_bytes      = optional(number, 0)
+    frontend_request_headers_to_log  = optional(list(string), [])
+    frontend_response_headers_to_log = optional(list(string), [])
+    backend_request_headers_to_log   = optional(list(string), [])
+    backend_response_headers_to_log  = optional(list(string), [])
   })
   default = {}
 }

@@ -31,8 +31,8 @@ networking = {
 }
 
 gateway_hostname = {
-  key_vault_id       = "/subscriptions/058bf954-ac1f-462b-bca4-42a30314bd74/resourceGroups/sps-platform-demo-rg/providers/Microsoft.KeyVault/vaults/acmedtsspsdemo"
-  cert_name          = "demo-api-hmcts-net"
+  key_vault_id = "/subscriptions/058bf954-ac1f-462b-bca4-42a30314bd74/resourceGroups/sps-platform-demo-rg/providers/Microsoft.KeyVault/vaults/acmedtsspsdemo"
+  cert_name    = "demo-api-hmcts-net"
 }
 
 developer_portal = {
@@ -50,10 +50,12 @@ management = {
 deploy_extid_rg = false
 
 apim_diagnostic_settings = {
-  frontend_request_body_bytes  = 8192
-  frontend_response_body_bytes = 8192
-  backend_request_body_bytes   = 8192
-  backend_response_body_bytes  = 8192
+  frontend_request_body_bytes      = 8192
+  frontend_response_body_bytes     = 8192
+  backend_request_body_bytes       = 8192
+  backend_response_body_bytes      = 8192
+  frontend_request_headers_to_log  = ["X-Correlation-Id"]
+  frontend_response_headers_to_log = ["X-Correlation-Id"]
 }
 
 global_policy_enabled = true
