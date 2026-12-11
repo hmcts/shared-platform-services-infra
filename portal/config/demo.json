@@ -4,5 +4,6 @@
   "apim_portal_url": "",
   "environment_display_name": "Demo",
   "substitutions": {
+    "AMP_SHORT_GATEWAY_HOST": "demo.api.hmcts.net"
   }
 }
