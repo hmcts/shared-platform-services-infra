@@ -57,3 +57,10 @@ apim_diagnostic_settings = {
 }
 
 global_policy_enabled = true
+
+cpp_private_link_endpoints = {
+  "sit-dmzwaf" = {
+    pls_alias       = "pls-sit-dmzwaf-01.d10f3735-ec6e-4ea2-87b0-4c6448376b8c.uksouth.azure.privatelinkservice"
+    request_message = "SPS Demo (DTS-SPS-DEMO) CNP Access to SIT WAF (CPP)"
+  }
+}
