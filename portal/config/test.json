@@ -4,5 +4,6 @@
   "apim_portal_url": "",
   "environment_display_name": "Test",
   "substitutions": {
+    "AMP_SHORT_GATEWAY_HOST": "perftest.api.hmcts.net"
   }
 }

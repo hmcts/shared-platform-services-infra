@@ -4,5 +4,6 @@
   "apim_portal_url": "",
   "environment_display_name": "Staging",
   "substitutions": {
+    "AMP_SHORT_GATEWAY_HOST": "aat.api.hmcts.net"
   }
 }
