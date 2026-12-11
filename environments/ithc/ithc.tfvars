@@ -4,9 +4,6 @@ env          = "ithc"
 subscription = "ithc"
 autoShutdown = true
 
-# The developer portal shows ithc.api.hmcts.net as each API's request URL.
-gateway_fqdn_first = true
-
 ssl_policy = {
   policy_type          = "Predefined"
   policy_name          = "AppGwSslPolicy20220101S"

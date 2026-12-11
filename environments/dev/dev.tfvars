@@ -4,9 +4,6 @@ env          = "dev"
 subscription = "preview"
 autoShutdown = true
 
-# The developer portal shows preview.api.hmcts.net as each API's request URL.
-gateway_fqdn_first = true
-
 # User-assigned identity on sps-api-mgmt-preview for token exchange (API Marketplace token translation: preview -> CP SIT).
 apim_token_exchange_identity_enabled = true
 
