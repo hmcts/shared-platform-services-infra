@@ -30,7 +30,7 @@
                        unchanged, with the external token.
 
     Traces (source "token-exchange") record every refusal and failure, and each new token, with the request's
-    X-Correlation-Id. The token request sends Entra that ID as client-request-id when it is a GUID, otherwise the
+    X-Correlation-Id (as metadata "X-Correlation-Id"). The token request sends Entra that ID as client-request-id when it is a GUID, otherwise the
     gateway's request ID, so Entra's sign-in log shows the same value as its correlation ID. Tokens, the identity
     assertion and request bodies are never traced.
     -->
@@ -38,7 +38,7 @@
         <when condition="@(string.IsNullOrEmpty(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeTenantId&quot;, &quot;&quot;)) || string.IsNullOrEmpty(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAudience&quot;, &quot;&quot;)))">
             <trace source="token-exchange" severity="error">
                 <message>Token exchange is not configured for this API</message>
-                <metadata name="correlationId" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
+                <metadata name="X-Correlation-Id" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
                 <metadata name="apiId" value="@(context.Api == null ? &quot;&quot; : context.Api.Id)" />
             </trace>
             <return-response>
@@ -62,7 +62,7 @@
         <when condition="@(string.IsNullOrEmpty((string)context.Variables[&quot;tokenExchangeAppId&quot;]) &amp;&amp; context.Variables.GetValueOrDefault&lt;bool&gt;(&quot;tokenExchangeRejectUnmapped&quot;, false))">
             <trace source="token-exchange" severity="information">
                 <message>Token exchange refused a consumer with no backend-access app</message>
-                <metadata name="correlationId" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
+                <metadata name="X-Correlation-Id" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
                 <metadata name="consumerClientId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;extAzp&quot;, &quot;&quot;))" />
             </trace>
             <return-response>
@@ -115,7 +115,7 @@
                             }" />
                             <trace source="token-exchange" severity="error">
                                 <message>Token exchange could not get a backend token</message>
-                                <metadata name="correlationId" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
+                                <metadata name="X-Correlation-Id" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
                                 <metadata name="clientRequestId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeClientRequestId&quot;, &quot;&quot;))" />
                                 <metadata name="consumerClientId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;extAzp&quot;, &quot;&quot;))" />
                                 <metadata name="backendAccessAppId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAppId&quot;, &quot;&quot;))" />
@@ -170,7 +170,7 @@
                     <!-- Only a new token is traced: a request served from the cache made no call to Entra. -->
                     <trace source="token-exchange" severity="information">
                         <message>Token exchange got a new backend token</message>
-                        <metadata name="correlationId" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
+                        <metadata name="X-Correlation-Id" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
                         <metadata name="clientRequestId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeClientRequestId&quot;, &quot;&quot;))" />
                         <metadata name="backendAccessAppId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAppId&quot;, &quot;&quot;))" />
                         <metadata name="expiresIn" value="@((string)((JObject)context.Variables[&quot;tokenExchangeBody&quot;])[&quot;expires_in&quot;] ?? &quot;&quot;)" />
