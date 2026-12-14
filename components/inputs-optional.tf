@@ -221,6 +221,12 @@ variable "apim_gateway_logs_enabled" {
   default     = false
 }
 
+variable "apim_app_insights_sampling_percentage" {
+  description = "Percentage of gateway telemetry the APIM Application Insights keeps. Null keeps the module default, which is 1% outside prod."
+  type        = number
+  default     = null
+}
+
 variable "apim_diagnostic_settings" {
   description = "Configuration for the APIM Application Insights diagnostic settings"
   type = object({
