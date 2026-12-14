@@ -215,6 +215,12 @@ variable "debug_vm" {
   default = {}
 }
 
+variable "apim_gateway_logs_enabled" {
+  description = "Send the APIM gateway logs (every request, unsampled) to the environment's Log Analytics workspace, in the ApiManagementGatewayLogs table."
+  type        = bool
+  default     = false
+}
+
 variable "apim_diagnostic_settings" {
   description = "Configuration for the APIM Application Insights diagnostic settings"
   type = object({
