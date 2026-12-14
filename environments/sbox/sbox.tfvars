@@ -57,8 +57,8 @@ networking = {
   vpn = {}
 }
 gateway_hostname = {
-  key_vault_id       = "/subscriptions/bd2864ed-4f3e-45ed-9c6a-8d179674bab1/resourceGroups/sps-platform-sbox-rg/providers/Microsoft.KeyVault/vaults/acmedtsspssbox"
-  cert_name          = "sandbox-api-hmcts-net"
+  key_vault_id = "/subscriptions/bd2864ed-4f3e-45ed-9c6a-8d179674bab1/resourceGroups/sps-platform-sbox-rg/providers/Microsoft.KeyVault/vaults/acmedtsspssbox"
+  cert_name    = "sandbox-api-hmcts-net"
 }
 
 developer_portal = {
@@ -74,6 +74,8 @@ management = {
 }
 
 deploy_extid_rg = true
+
+apim_app_insights_sampling_percentage = 100
 
 apim_diagnostic_settings = {
   frontend_request_body_bytes  = 8192
