@@ -215,6 +215,12 @@ variable "debug_vm" {
   default = {}
 }
 
+variable "apim_gateway_logs_enabled" {
+  description = "Send the APIM gateway logs (every request, unsampled) to the environment's Log Analytics workspace, in the ApiManagementGatewayLogs table."
+  type        = bool
+  default     = false
+}
+
 variable "apim_app_insights_sampling_percentage" {
   description = "Percentage of gateway telemetry the APIM Application Insights keeps. Null keeps the module default, which is 1% outside prod."
   type        = number

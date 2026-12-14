@@ -75,6 +75,8 @@ management = {
 
 deploy_extid_rg = true
 
+apim_gateway_logs_enabled = true
+
 apim_app_insights_sampling_percentage = 100
 
 apim_diagnostic_settings = {
