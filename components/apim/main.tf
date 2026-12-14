@@ -39,6 +39,7 @@ module "api-mgmt" {
     cert_name    = var.management.cert_name
   }
   apim_diagnostic_settings = var.apim_diagnostic_settings
+  sampling_percentage      = var.apim_app_insights_sampling_percentage
   acme_environment         = var.env == "dev" ? "preview" : var.env == "test" ? "perftest" : null
   acme_rg_name             = contains(["dev", "test"], var.env) ? "sps-platform-${var.env}-rg" : null
   key_vault_environment    = var.env == "dev" ? "preview" : var.env == "test" ? "perftest" : var.env == "stg" ? "aat" : null
