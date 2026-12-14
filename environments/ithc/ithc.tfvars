@@ -43,6 +43,8 @@ management = {
 
 deploy_extid_rg = false
 
+apim_app_insights_sampling_percentage = 100
+
 apim_diagnostic_settings = {
   frontend_request_body_bytes  = 8192
   frontend_response_body_bytes = 8192
