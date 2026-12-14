@@ -28,9 +28,19 @@
         tokenExchangeRejectUnmapped
                        true: a consumer with no tokenExchangeAppId gets 403. false: its request is forwarded
                        unchanged, with the external token.
+
+    Traces (source "token-exchange") record every refusal and failure, and each new token, with the request's
+    X-Correlation-Id. The token request sends Entra that ID as client-request-id when it is a GUID, otherwise the
+    gateway's request ID, so Entra's sign-in log shows the same value as its correlation ID. Tokens, the identity
+    assertion and request bodies are never traced.
     -->
     <choose>
         <when condition="@(string.IsNullOrEmpty(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeTenantId&quot;, &quot;&quot;)) || string.IsNullOrEmpty(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAudience&quot;, &quot;&quot;)))">
+            <trace source="token-exchange" severity="error">
+                <message>Token exchange is not configured for this API</message>
+                <metadata name="correlationId" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
+                <metadata name="apiId" value="@(context.Api == null ? &quot;&quot; : context.Api.Id)" />
+            </trace>
             <return-response>
                 <set-status code="500" reason="Internal Server Error" />
                 <set-header name="Content-Type" exists-action="override">
@@ -50,6 +60,11 @@
     <set-variable name="tokenExchangeAppId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAppId&quot;, &quot;&quot;))" />
     <choose>
         <when condition="@(string.IsNullOrEmpty((string)context.Variables[&quot;tokenExchangeAppId&quot;]) &amp;&amp; context.Variables.GetValueOrDefault&lt;bool&gt;(&quot;tokenExchangeRejectUnmapped&quot;, false))">
+            <trace source="token-exchange" severity="information">
+                <message>Token exchange refused a consumer with no backend-access app</message>
+                <metadata name="correlationId" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
+                <metadata name="consumerClientId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;extAzp&quot;, &quot;&quot;))" />
+            </trace>
             <return-response>
                 <set-status code="403" reason="Forbidden" />
                 <set-header name="Content-Type" exists-action="override">
@@ -66,11 +81,22 @@
                 <when condition="@(!context.Variables.ContainsKey(&quot;tokenExchangeToken&quot;))">
                     <!-- APIM's user-assigned identity token is the client assertion: no secret is stored. -->
                     <authentication-managed-identity resource="api://AzureADTokenExchange" client-id="${identity_client_id}" output-token-variable-name="miAssertion" ignore-error="false" />
+                    <!-- Entra keeps client-request-id as the sign-in's correlation ID, but only a GUID. -->
+                    <set-variable name="tokenExchangeClientRequestId" value="@{
+                        Guid id;
+                        return Guid.TryParse(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;), out id) ? id.ToString() : context.RequestId.ToString();
+                    }" />
                     <send-request mode="new" response-variable-name="tokenExchangeResponse" timeout="10" ignore-error="true">
                         <set-url>@(&quot;https://login.microsoftonline.com/&quot; + (string)context.Variables[&quot;tokenExchangeTenantId&quot;] + &quot;/oauth2/v2.0/token&quot;)</set-url>
                         <set-method>POST</set-method>
                         <set-header name="Content-Type" exists-action="override">
                             <value>application/x-www-form-urlencoded</value>
+                        </set-header>
+                        <set-header name="client-request-id" exists-action="override">
+                            <value>@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeClientRequestId&quot;, &quot;&quot;))</value>
+                        </set-header>
+                        <set-header name="return-client-request-id" exists-action="override">
+                            <value>true</value>
                         </set-header>
                         <set-body>@("grant_type=client_credentials"
                             + "&amp;client_id=" + (string)context.Variables["tokenExchangeAppId"]
@@ -78,6 +104,30 @@
                             + "&amp;client_assertion_type=" + Uri.EscapeDataString("urn:ietf:params:oauth:client-assertion-type:jwt-bearer")
                             + "&amp;client_assertion=" + (string)context.Variables["miAssertion"])</set-body>
                     </send-request>
+                    <choose>
+                        <when condition="@(context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;tokenExchangeResponse&quot;) == null || context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;tokenExchangeResponse&quot;).StatusCode != 200)">
+                            <!-- Entra's answer on a failure, read without consuming it. Empty when there was none or it is not JSON. -->
+                            <set-variable name="tokenExchangeError" value="@{
+                                var response = context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;tokenExchangeResponse&quot;);
+                                if (response == null) { return new JObject(); }
+                                try { return response.Body.As&lt;JObject&gt;(preserveContent: true) ?? new JObject(); }
+                                catch { return new JObject(); }
+                            }" />
+                            <trace source="token-exchange" severity="error">
+                                <message>Token exchange could not get a backend token</message>
+                                <metadata name="correlationId" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
+                                <metadata name="clientRequestId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeClientRequestId&quot;, &quot;&quot;))" />
+                                <metadata name="consumerClientId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;extAzp&quot;, &quot;&quot;))" />
+                                <metadata name="backendAccessAppId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAppId&quot;, &quot;&quot;))" />
+                                <metadata name="tenantId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeTenantId&quot;, &quot;&quot;))" />
+                                <metadata name="entraStatus" value="@(context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;tokenExchangeResponse&quot;) == null ? &quot;no answer&quot; : context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;tokenExchangeResponse&quot;).StatusCode.ToString())" />
+                                <metadata name="entraError" value="@((string)((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;error&quot;] ?? &quot;&quot;)" />
+                                <metadata name="entraErrorCodes" value="@(((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;error_codes&quot;] == null ? &quot;&quot; : ((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;error_codes&quot;].ToString(Newtonsoft.Json.Formatting.None))" />
+                                <metadata name="entraTraceId" value="@((string)((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;trace_id&quot;] ?? &quot;&quot;)" />
+                                <metadata name="entraCorrelationId" value="@((string)((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;correlation_id&quot;] ?? &quot;&quot;)" />
+                            </trace>
+                        </when>
+                    </choose>
                     <choose>
                         <!-- No answer from the token endpoint, or a server error. -->
                         <when condition="@(context.Variables[&quot;tokenExchangeResponse&quot;] == null || ((IResponse)context.Variables[&quot;tokenExchangeResponse&quot;]).StatusCode &gt;= 500)">
@@ -117,6 +167,14 @@
                     <set-variable name="tokenExchangeToken" value="@((string)((JObject)context.Variables[&quot;tokenExchangeBody&quot;])[&quot;access_token&quot;])" />
                     <!-- The calling API caches the token for this many seconds (cache-store-value stays out of the fragment too). -->
                     <set-variable name="tokenExchangeCacheSeconds" value="@(Math.Max(60, (int)((JObject)context.Variables[&quot;tokenExchangeBody&quot;])[&quot;expires_in&quot;] - ${cache_buffer_seconds}))" />
+                    <!-- Only a new token is traced: a request served from the cache made no call to Entra. -->
+                    <trace source="token-exchange" severity="information">
+                        <message>Token exchange got a new backend token</message>
+                        <metadata name="correlationId" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
+                        <metadata name="clientRequestId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeClientRequestId&quot;, &quot;&quot;))" />
+                        <metadata name="backendAccessAppId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAppId&quot;, &quot;&quot;))" />
+                        <metadata name="expiresIn" value="@((string)((JObject)context.Variables[&quot;tokenExchangeBody&quot;])[&quot;expires_in&quot;] ?? &quot;&quot;)" />
+                    </trace>
                 </when>
             </choose>
             <set-header name="Authorization" exists-action="override">
