@@ -66,3 +66,5 @@ cpp_private_link_endpoints = {
 debug_vm = {
   enabled = true
 }
+
+apim_gateway_logs_enabled = true
