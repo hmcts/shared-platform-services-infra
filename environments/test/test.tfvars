@@ -4,6 +4,12 @@ env          = "test"
 subscription = "perftest"
 autoShutdown = true
 
+# Managed identities allowed to manage APIM subscription keys on sps-api-mgmt-perftest.
+apim_subscription_managers = {
+  # amp-perftest-mi (managed-identities-perftest-rg), used by service-api-marketplace
+  service-api-marketplace = "c67ecc49-fb54-4475-bb5f-3ec03cb8baaa"
+}
+
 ssl_policy = {
   policy_type          = "Predefined"
   policy_name          = "AppGwSslPolicy20220101S"
