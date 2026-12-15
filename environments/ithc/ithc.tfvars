@@ -51,3 +51,5 @@ apim_diagnostic_settings = {
   backend_request_body_bytes   = 8192
   backend_response_body_bytes  = 8192
 }
+
+apim_gateway_logs_enabled = true
