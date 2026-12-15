@@ -66,6 +66,9 @@ apim_diagnostic_settings = {
   frontend_response_headers_to_log = ["X-Correlation-Id"]
 }
 
+# Live global policy was the empty default when this was enabled, so nothing on the instance is replaced.
+global_policy_enabled = true
+
 debug_vm = {
   enabled = true
 }
