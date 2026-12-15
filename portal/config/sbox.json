@@ -4,5 +4,6 @@
   "apim_portal_url": "https://amp-portal.sandbox.api.hmcts.net",
   "environment_display_name": "Sandbox",
   "substitutions": {
+    "AMP_SHORT_GATEWAY_HOST": "sandbox.api.hmcts.net"
   }
 }

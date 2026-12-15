@@ -2361,9 +2361,24 @@
                           "type": "detailsOfApi"
                         },
                         {
+                          "nodes": [
+                            {
+                              "nodes": [
+                                {
+                                  "text": "You can call this API at https://AMP_SHORT_GATEWAY_HOST, using the same path, subscription key and token as the request URL below. In Try it, choose it from the host list.",
+                                  "type": "text"
+                                }
+                              ],
+                              "type": "paragraph"
+                            }
+                          ],
+                          "type": "text-block"
+                        },
+                        {
                           "defaultSchemaView": "table",
                           "enableConsole": true,
                           "enableScrollTo": false,
+                          "includeAllHostnames": true,
                           "showExamples": false,
                           "type": "operationDetails"
                         }
