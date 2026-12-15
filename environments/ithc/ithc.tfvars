@@ -4,6 +4,12 @@ env          = "ithc"
 subscription = "ithc"
 autoShutdown = true
 
+# Managed identities allowed to manage APIM subscription keys on sps-api-mgmt-ithc.
+apim_subscription_managers = {
+  # amp-ithc-mi (managed-identities-ithc-rg), used by service-api-marketplace
+  service-api-marketplace = "3dd78bff-d098-41a2-a583-b43c5b2b8636"
+}
+
 ssl_policy = {
   policy_type          = "Predefined"
   policy_name          = "AppGwSslPolicy20220101S"
