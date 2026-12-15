@@ -10,6 +10,15 @@ apim_subscription_managers = {
   service-api-marketplace = "c67ecc49-fb54-4475-bb5f-3ec03cb8baaa"
 }
 
+# User-assigned identity on sps-api-mgmt-perftest for token exchange.
+apim_token_exchange_identity_enabled = true
+
+# Shared token exchange fragment (token-exchange), included by API policies on sps-api-mgmt-perftest.
+# Each API repo passes the tenant, audience and its own consumer map.
+token_exchange = {}
+
+global_policy_enabled = true
+
 ssl_policy = {
   policy_type          = "Predefined"
   policy_name          = "AppGwSslPolicy20220101S"
