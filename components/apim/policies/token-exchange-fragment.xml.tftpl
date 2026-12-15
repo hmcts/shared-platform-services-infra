@@ -32,14 +32,15 @@
     Traces (source "token-exchange") record every refusal and failure, and each new token, with the request's
     X-Correlation-Id (as metadata "X-Correlation-Id"). The token request sends Entra that ID as client-request-id when it is a GUID, otherwise the
     gateway's request ID, so Entra's sign-in log shows the same value as its correlation ID. Tokens, the identity
-    assertion and request bodies are never traced.
+    assertion and request bodies are never traced. An empty metadata value, such as X-Correlation-Id when the caller
+    sends none, is traced as "-": the gateway rejects an empty value and the request fails with a 500.
     -->
     <choose>
         <when condition="@(string.IsNullOrEmpty(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeTenantId&quot;, &quot;&quot;)) || string.IsNullOrEmpty(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAudience&quot;, &quot;&quot;)))">
             <trace source="token-exchange" severity="error">
                 <message>Token exchange is not configured for this API</message>
-                <metadata name="X-Correlation-Id" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
-                <metadata name="apiId" value="@(context.Api == null ? &quot;&quot; : context.Api.Id)" />
+                <metadata name="X-Correlation-Id" value="@{ var v = (string)(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                <metadata name="apiId" value="@{ var v = (string)(context.Api == null ? &quot;&quot; : context.Api.Id); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
             </trace>
             <return-response>
                 <set-status code="500" reason="Internal Server Error" />
@@ -62,8 +63,8 @@
         <when condition="@(string.IsNullOrEmpty((string)context.Variables[&quot;tokenExchangeAppId&quot;]) &amp;&amp; context.Variables.GetValueOrDefault&lt;bool&gt;(&quot;tokenExchangeRejectUnmapped&quot;, false))">
             <trace source="token-exchange" severity="information">
                 <message>Token exchange refused a consumer with no backend-access app</message>
-                <metadata name="X-Correlation-Id" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
-                <metadata name="consumerClientId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;extAzp&quot;, &quot;&quot;))" />
+                <metadata name="X-Correlation-Id" value="@{ var v = (string)(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                <metadata name="consumerClientId" value="@{ var v = (string)(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;extAzp&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
             </trace>
             <return-response>
                 <set-status code="403" reason="Forbidden" />
@@ -115,16 +116,16 @@
                             }" />
                             <trace source="token-exchange" severity="error">
                                 <message>Token exchange could not get a backend token</message>
-                                <metadata name="X-Correlation-Id" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
-                                <metadata name="clientRequestId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeClientRequestId&quot;, &quot;&quot;))" />
-                                <metadata name="consumerClientId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;extAzp&quot;, &quot;&quot;))" />
-                                <metadata name="backendAccessAppId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAppId&quot;, &quot;&quot;))" />
-                                <metadata name="tenantId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeTenantId&quot;, &quot;&quot;))" />
-                                <metadata name="entraStatus" value="@(context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;tokenExchangeResponse&quot;) == null ? &quot;no answer&quot; : context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;tokenExchangeResponse&quot;).StatusCode.ToString())" />
-                                <metadata name="entraError" value="@((string)((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;error&quot;] ?? &quot;&quot;)" />
-                                <metadata name="entraErrorCodes" value="@(((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;error_codes&quot;] == null ? &quot;&quot; : ((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;error_codes&quot;].ToString(Newtonsoft.Json.Formatting.None))" />
-                                <metadata name="entraTraceId" value="@((string)((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;trace_id&quot;] ?? &quot;&quot;)" />
-                                <metadata name="entraCorrelationId" value="@((string)((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;correlation_id&quot;] ?? &quot;&quot;)" />
+                                <metadata name="X-Correlation-Id" value="@{ var v = (string)(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                                <metadata name="clientRequestId" value="@{ var v = (string)(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeClientRequestId&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                                <metadata name="consumerClientId" value="@{ var v = (string)(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;extAzp&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                                <metadata name="backendAccessAppId" value="@{ var v = (string)(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAppId&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                                <metadata name="tenantId" value="@{ var v = (string)(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeTenantId&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                                <metadata name="entraStatus" value="@{ var v = (string)(context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;tokenExchangeResponse&quot;) == null ? &quot;no answer&quot; : context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;tokenExchangeResponse&quot;).StatusCode.ToString()); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                                <metadata name="entraError" value="@{ var v = (string)((string)((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;error&quot;] ?? &quot;&quot;); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                                <metadata name="entraErrorCodes" value="@{ var v = (string)(((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;error_codes&quot;] == null ? &quot;&quot; : ((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;error_codes&quot;].ToString(Newtonsoft.Json.Formatting.None)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                                <metadata name="entraTraceId" value="@{ var v = (string)((string)((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;trace_id&quot;] ?? &quot;&quot;); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                                <metadata name="entraCorrelationId" value="@{ var v = (string)((string)((JObject)context.Variables[&quot;tokenExchangeError&quot;])[&quot;correlation_id&quot;] ?? &quot;&quot;); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
                             </trace>
                         </when>
                     </choose>
@@ -170,10 +171,10 @@
                     <!-- Only a new token is traced: a request served from the cache made no call to Entra. -->
                     <trace source="token-exchange" severity="information">
                         <message>Token exchange got a new backend token</message>
-                        <metadata name="X-Correlation-Id" value="@(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;))" />
-                        <metadata name="clientRequestId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeClientRequestId&quot;, &quot;&quot;))" />
-                        <metadata name="backendAccessAppId" value="@(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAppId&quot;, &quot;&quot;))" />
-                        <metadata name="expiresIn" value="@((string)((JObject)context.Variables[&quot;tokenExchangeBody&quot;])[&quot;expires_in&quot;] ?? &quot;&quot;)" />
+                        <metadata name="X-Correlation-Id" value="@{ var v = (string)(context.Request.Headers.GetValueOrDefault(&quot;X-Correlation-Id&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                        <metadata name="clientRequestId" value="@{ var v = (string)(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeClientRequestId&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                        <metadata name="backendAccessAppId" value="@{ var v = (string)(context.Variables.GetValueOrDefault&lt;string&gt;(&quot;tokenExchangeAppId&quot;, &quot;&quot;)); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
+                        <metadata name="expiresIn" value="@{ var v = (string)((string)((JObject)context.Variables[&quot;tokenExchangeBody&quot;])[&quot;expires_in&quot;] ?? &quot;&quot;); return string.IsNullOrEmpty(v) ? &quot;-&quot; : v; }" />
                     </trace>
                 </when>
             </choose>
