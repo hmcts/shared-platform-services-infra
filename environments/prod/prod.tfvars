@@ -55,10 +55,12 @@ management = {
 deploy_extid_rg = true
 
 apim_diagnostic_settings = {
-  frontend_request_body_bytes  = 8192
-  frontend_response_body_bytes = 8192
-  backend_request_body_bytes   = 8192
-  backend_response_body_bytes  = 8192
+  frontend_request_body_bytes      = 8192
+  frontend_response_body_bytes     = 8192
+  backend_request_body_bytes       = 8192
+  backend_response_body_bytes      = 8192
+  frontend_request_headers_to_log  = ["X-Correlation-Id"]
+  frontend_response_headers_to_log = ["X-Correlation-Id"]
 }
 
 identity_provider = {
