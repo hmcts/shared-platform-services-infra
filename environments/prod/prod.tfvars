@@ -54,6 +54,8 @@ management = {
 
 deploy_extid_rg = true
 
+apim_gateway_logs_enabled = true
+
 apim_diagnostic_settings = {
   frontend_request_body_bytes      = 8192
   frontend_response_body_bytes     = 8192
