@@ -14,8 +14,13 @@
                 <header>*</header>
             </expose-headers>
         </cors>
-        <set-header name="X-Correlation-Id" exists-action="skip">
-            <value>@(context.RequestId.ToString())</value>
+        <set-header name="X-Correlation-Id" exists-action="override">
+            <value>@{
+                var correlationId = context.Request.Headers.GetValueOrDefault("X-Correlation-Id", "");
+                return System.Text.RegularExpressions.Regex.IsMatch(correlationId, "^[A-Za-z0-9._-]{32,64}$")
+                    ? correlationId
+                    : context.RequestId.ToString();
+            }</value>
         </set-header>
     </inbound>
     <backend>
